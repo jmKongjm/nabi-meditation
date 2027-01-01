@@ -15,7 +15,7 @@ button{font-family:inherit;cursor:pointer;border-radius:0}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a33a24;outline-offset:3px}
 .dr{align-items:center}.di{height:100%}@media(max-width:700px){.dr{align-items:flex-end}.di{height:66%}}
 @keyframes drop{0%{opacity:0;transform:translate(-50%,-90%)}70%{opacity:1;transform:translate(-50%,-48%)}100%{transform:translate(-50%,-50%)}}
-@keyframes rise{from{opacity:0}to{opacity:1}}.rise{animation:rise .5s ease-out}.drop{animation:drop 1.1s ease-in}
+@keyframes rise{from{opacity:0}to{opacity:1}}.rise{animation:rise .5s ease-out}@keyframes breath{0%{transform:scale(.7)}40%{transform:scale(1)}100%{transform:scale(.7)}}.breath{animation:breath 10s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.breath{animation:none}}.drop{animation:drop 1.1s ease-in}
 .stone img{transition:transform .25s}.stone:hover img{transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){.rise,.drop{animation:none}.stone img{transition:none}}
 </style>
@@ -49,6 +49,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 </sc-if>
 
 <div style="position: absolute; z-index: 40; left: 0; right: 0; top: 0; padding: 14px {{ edge }}; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><a href="{{ homeHref }}" style="display: flex; align-items: center; min-height: 48px; padding: 0 {{ chipPad }}; border: 0; background: rgba(243, 243, 240, .92); color: #1d2730; font-size: 16px; font-weight: 500; text-decoration: none">처음으로</a><div style="display: flex; gap: 6px"><sc-for list="{{ menu }}" as="m" hint-placeholder-count="4"><button onClick="{{ m.go }}" aria-expanded="{{ m.on }}" style="display: flex; align-items: center; min-height: 48px; padding: 0 {{ chipPad }}; border: 0; background: rgba(243, 243, 240, .92); color: #1d2730; font-size: 16px; font-weight: 500; text-decoration: none; box-shadow: inset 0 -3px 0 {{ m.line }}">{{ m.label }}</button></sc-for></div></div>
+
+<sc-if value="{{ medIdle }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; z-index: 20; left: 50%; top: 44%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(400px, calc(100% - 40px)); padding: 26px 24px 22px; background: rgba(250, 250, 248, .93); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 600; font-size: 23px; line-height: 1.5; letter-spacing: -0.02em">오늘, 이곳에서 잠시 머물러 보세요</h2>
+<div role="group" aria-label="명상 시간" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"><sc-for list="{{ minsList }}" as="k" hint-placeholder-count="4"><button onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="min-height: 44px; min-width: 56px; padding: 0 14px; border: 1.5px solid #1d2730; font-size: 16px; font-weight: 500; background: {{ k.bg }}; color: {{ k.fg }}">{{ k.label }}</button></sc-for></div>
+<button onClick="{{ startMed }}" style="min-height: 54px; padding: 0 30px; border: 0; background: #1d2730; color: #ffffff; font-size: 18px; font-weight: 700">명상 시작하기</button>
+<p style="margin: 0; font-size: 16px; color: #3d4a52">{{ medCount }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ medOn }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; z-index: 50; inset: 0; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: rgba(22, 34, 47, .5); color: #ffffff; text-align: center">
+<div class="breath" aria-hidden="true" style="width: min(240px, 56vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, .95), rgba(214, 232, 224, .78) 60%, rgba(214, 232, 224, .5))"></div>
+<p style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 24px; line-height: 1.6">원이 커질 때 들이쉬고,<br>작아질 때 내쉬세요</p>
+<p role="timer" style="margin: 0; font-size: 18px">{{ medLeft }}</p>
+<button onClick="{{ stopMed }}" style="min-height: 48px; padding: 0 24px; border: 1.5px solid #ffffff; background: transparent; color: #ffffff; font-size: 17px; font-weight: 500">그만하기</button>
+</div>
+</sc-if>
+<sc-if value="{{ medDone }}" hint-placeholder-val="{{ false }}">
+<div role="status" class="rise" style="position: absolute; z-index: 50; left: 50%; top: 44%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(400px, calc(100% - 40px)); padding: 28px 24px 22px; background: #fbfaf6; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 600; font-size: 24px; line-height: 1.5">{{ medDoneTitle }}</h2>
+<p style="margin: 0">오늘의 명상을 일기장 달력에 남겨 두었어요. 지금 느낌도 한 줄 적어 보세요.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px"><button onClick="{{ medWrite }}" style="min-height: 48px; padding: 0 22px; border: 0; background: #1d2730; color: #ffffff; font-size: 17px; font-weight: 700">느낌 적어 두기</button><button onClick="{{ medClose }}" style="min-height: 48px; padding: 0 22px; border: 1.5px solid #1d2730; background: #ffffff; color: #1d2730; font-size: 17px; font-weight: 500">닫기</button></div>
+</div>
+</sc-if>
 
 <sc-if value="{{ writing }}" hint-placeholder-val="{{ true }}">
 <div style="position: absolute; z-index: 30; left: 0; right: 0; bottom: {{ edge }}; padding: 0 {{ edge }}; pointer-events: none"><div style="pointer-events: auto; box-sizing: border-box; width: 100%; max-width: 720px; margin: 0 auto; padding: 12px; background: rgba(250, 250, 248, .96); display: flex; flex-direction: column; gap: 10px">
@@ -120,7 +144,7 @@ this.fieldEl = null; this.field = (e) => { this.fieldEl = e; };
 this.move = (e) => this.drag(e); this.up = () => this.drop();
 this.root = (e) => { this.rootEl = e; }; this.onKey = (e) => { if (e.key === 'Escape') this.setState({ read: 0, pane: '', open: false }); };
 const day = 86400000, now = Date.now();
-let list = [{ id: 1, at: now - 9 * day, body: '창밖에 눈이 왔다. 차를 끓이고 십 분 동안 가만히 앉아 있었다.\n마음이 조금 넓어진 것 같다.' }, { id: 2, at: now - 5 * day, to: '열 살의 나', body: '그때 많이 무서웠지. 잘 견뎌 줘서 고마워.' }, { id: 3, at: now - 2 * day, body: '회의에서 말이 꼬였다. 집에 오는 길에 세 정거장을 걸었다. 걷다 보니 별일 아니었다.' }], scene = 0, fresh = 0;
+let list = [], scene = 0, fresh = 0;
 try { const k = JSON.parse(localStorage.getItem('q3room') || 'null'), f = JSON.parse(localStorage.getItem('q3feel') || 'null'); if (k) { list = k.list; scene = k.scene; }
 if (f && f.list && f.list.length) { f.list.slice().reverse().forEach((x, i) => { fresh = (f.at || now) + i; list = [...list, { id: fresh, at: f.at || now, med: true, body: x.body }]; }); localStorage.removeItem('q3feel'); localStorage.setItem('q3room', JSON.stringify({ list, scene })); } } catch (e) {}
 let pin0 = ''; try { pin0 = localStorage.getItem('q4pin') || ''; } catch (e) {}
@@ -128,6 +152,7 @@ this.state = { step: pin0 ? 'check' : 'set', narrow: !!props.compact, list, scen
 art: [{ id: 1, s: 'disc', c: 'o', x: 64, y: 38, w: 30, r: 0 }, { id: 2, s: 'tri', c: 'g', x: 36, y: 56, w: 46, r: 0 }, { id: 3, s: 'half', c: 'i', x: 66, y: 63, w: 50, r: 0 }, { id: 4, s: 'line', c: 'i', x: 50, y: 76.500, w: 84, r: 0 }, { id: 5, s: 'sq', c: 'r', x: 22, y: 71, w: 9, r: 0 }] };
 }
 componentDidMount() {
+if (this.rootEl && window.IntersectionObserver && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); const d = Number(e.target.dataset.rv || 0); e.target.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: d, easing: "cubic-bezier(.2,.6,.2,1)", fill: "backwards" }); e.target.style.opacity = ""; }), { threshold: 0.15 }); let k = 0; this.rootEl.querySelectorAll(".rv").forEach((el) => { const r = el.getBoundingClientRect(); el.dataset.rv = String((k++ % 3) * 120); el.style.opacity = "0"; io.observe(el); }); }
 const fit = () => { if (!this.rootEl) return; const n = this.rootEl.clientWidth < 760; if (n !== this.state.narrow) this.setState({ narrow: n }); };
 fit(); if (window.ResizeObserver && this.rootEl) { this.ro = new ResizeObserver(fit); this.ro.observe(this.rootEl); }
 document.addEventListener('keydown', this.onKey);
@@ -174,7 +199,7 @@ const SHEETS = [['#f6f6f3', '흰 종이'], ['#e4e8e6', '회색 종이'], ['#eadf
 const cur = S.art.find((p) => p.id === S.sel), ring = '3px solid #1d2730', clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const n = S.narrow, SC = [['img/224bb4df9380.jpg', '새벽 바다'], ['img/bdd91d9c93d7.jpg', '안개 낀 산'], ['img/ba07dfb76790.jpg', '달밤 호수'], ['img/0142d25d6e87.jpg', '비 오는 숲'], ['img/479a41eea888.jpg', '눈 덮인 들']], ST = ['img/c966b8fa81bb.png', 'img/cf1f20f6fa5e.png', 'img/e40988389600.png', 'img/29ebc69f483c.png', 'img/88e43357b1cf.png', 'img/7ed2555119fd.png'];
 const list = S.list, at = list.findIndex((x) => x.id === S.read), cur2 = at < 0 ? null : list[at], date = (x, y) => { const d = new Date(x.at); return (y ? d.getFullYear() + '년 ' : '') + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; };
-const pic = (x) => ST[list.indexOf(x) % 6], what = (x) => (x.med ? '1분 명상을 하고' : x.to ? x.to + '에게' : '내 속마음'), pane = S.pane, drawNow = pane === 'back' && S.way === 2, chip = (on) => ({ on, bg: on ? ink : '#ffffff', fg: on ? '#ffffff' : ink });
+const pic = (x) => ST[list.indexOf(x) % 6], what = (x) => (x.mins ? x.mins + '분 명상' : x.med ? '1분 명상을 하고' : x.to ? x.to + '에게' : '내 속마음'), pane = S.pane, drawNow = pane === 'back' && S.way === 2, chip = (on) => ({ on, bg: on ? ink : '#ffffff', fg: on ? '#ffffff' : ink });
 const show = list.slice(n ? -7 : -12), base = list.length - show.length, toggle = (k) => () => set({ pane: pane === k ? '' : k, read: 0, open: false });
 return {
 homeHref: this.props.homeLink ?? 'index.html', field: this.field, own: S.own, hasPhoto: !!S.own, paper: S.back === 2 ? SHEETS[S.sheet][0] : '#16222f', blank: !S.art.length, name: S.name, typeName: (e) => set({ name: e.target.value }),
@@ -182,10 +207,16 @@ root: this.root, clearPick: () => set({ sel: 0, open: S.text ? S.open : false })
 hasScene: S.back === 0 || (S.back === 1 && !!S.own), sceneImg: S.back === 1 && S.own ? S.own : SC[S.scene][0], sceneName: S.back === 1 ? '내가 고른 사진' : SC[S.scene][1], shapes: S.back === 2, calm: !drawNow,
 stones: show.map((x, i) => { const k = base + i, y = (0.35 + k * 0.7549) % 1; return { img: pic(x), day: date(x), label: date(x) + ', ' + what(x) + ' 쓴 글 펼치기', cls: x.id === S.last ? 'stone drop' : 'stone', x: 9 + ((0.14 + k * 0.618) % 1) * 82 + '%', y: (n ? 64 : 71) + y * (n ? 15 : 9) + '%', z: 2 + Math.round(y * 9), w: (n ? 62 : 92) * (0.86 + 0.34 * y) + 'px', open: () => set({ read: x.id, sure: false, pane: '' }) }; }),
 menu: [['back', '배경'], ['book', '일기장'], ['keep', '담은 명상'], ['sound', '소리']].map((m) => ({ label: m[1], on: pane === m[0], line: pane === m[0] ? '#a93f28' : 'transparent', go: toggle(m[0]) })).concat([{ label: '잠그기', on: false, line: 'transparent', go: () => set({ step: S.pin ? 'check' : 'set', code: '', note: '', pane: '', read: 0 }) }]),
-...(() => { const G = [['나의 퀘렌시아(Querencia)에 오신 것을 환영합니다', '이곳은 나만 들어올 수 있는 방이에요. 처음 오셨으니 방을 잠깐 소개해 드릴게요.'], ['배경', '마음이 편해지는 풍경을 골라 방을 꾸밀 수 있어요. 내 사진을 올리거나 도형으로 직접 그려도 좋아요.'], ['적어 두기와 일기장', '화면 아래 적어 두기에 오늘의 마음을 남겨 보세요. 적은 글은 일기장의 달력에서 날짜별로 다시 볼 수 있어요.'], ['담은 명상과 소리', '추천 영상에서 담아 둔 명상을 이곳에서 다시 볼 수 있어요. 소리에서는 방에 잔잔한 소리를 틀어 둘 수 있고, 나갈 때는 잠그기를 눌러 주세요.'], ['먼저 배경을 골라 볼까요?', '마음에 드는 풍경 하나를 고르면 나의 퀘렌시아가 완성됩니다. 배경은 언제든지 바꿀 수 있어요.']];
+...(() => { const G = [['나의 퀘렌시아(Querencia)에 오신 것을 환영합니다', '이곳은 나만 들어올 수 있는 명상 공간이에요. 처음 오셨으니 잠깐 소개해 드릴게요.'], ['여기서 명상하기', '방 가운데에서 시간을 고르고 명상을 시작해 보세요. 원이 커질 때 들이쉬고 작아질 때 내쉬면 됩니다. 명상한 날은 일기장 달력에 남아요.'], ['배경', '마음이 편해지는 풍경을 골라 방을 꾸밀 수 있어요. 내 사진을 올리거나 도형으로 직접 그려도 좋아요.'], ['적어 두기와 일기장', '화면 아래 적어 두기에 오늘의 마음을 남겨 보세요. 적은 글은 일기장의 달력에서 날짜별로 다시 볼 수 있어요.'], ['담은 명상과 소리', '추천 영상에서 담아 둔 명상을 이곳에서 다시 볼 수 있어요. 소리에서는 방에 잔잔한 소리를 틀어 둘 수 있고, 나갈 때는 잠그기를 눌러 주세요.'], ['먼저 배경을 골라 볼까요?', '마음에 드는 풍경 하나를 고르면 나의 퀘렌시아가 완성됩니다. 배경은 언제든지 바꿀 수 있어요.']];
 const g = S.guide || 0, last = g === G.length, done = (o) => { try { localStorage.setItem('q4guide', '1'); } catch (e) {} set({ guide: 0, ...o }); };
 return { guideOn: g > 0, gNum: g + ' / ' + G.length, gTitle: (G[g - 1] || G[0])[0], gBody: (G[g - 1] || G[0])[1], gHasPrev: g > 1, gPrev: () => set({ guide: g - 1 }), gNext: () => (last ? done({ pane: 'back', way: 0 }) : set({ guide: g + 1 })), gNextLabel: last ? '배경 고르기' : '다음', gSkip: () => done({}), gSkipLabel: last ? '나중에 할게요' : '건너뛰기' }; })(),
-writing: !drawNow && !(n && pane), open: S.open, openUp: () => { if (!S.open) set({ open: true, saved: '' }); }, rows: S.open ? 4 : 1, letter: S.kind === 1,
+...(() => { const mins = S.mins || 3, now = new Date(), days = {}; list.forEach((x) => { const d = new Date(x.at); if (x.med && d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()) days[d.getDate()] = 1; }); const cnt = Object.keys(days).length, left = S.left || 0;
+const finish = () => { clearInterval(this.mt); const id = Date.now(), cur = this.state, l = [...cur.list, { id, at: id, med: true, mins, body: mins + '분 동안 명상했어요.' }]; this.store(l, cur.scene); this.setState({ list: l, last: id, med: 'done' }); };
+return { medIdle: !S.med && !pane && !S.open && !S.read && !(S.guide > 0) && !drawNow, medOn: S.med === 'on', medDone: S.med === 'done', minsList: [1, 3, 5, 10].map((m) => ({ label: m + '분', ...chip(mins === m), pick: () => set({ mins: m }) })), medCount: cnt ? '이번 달에 ' + cnt + '일 머물렀어요.' : '처음이라면 1분부터 시작해 보세요.',
+startMed: () => { clearInterval(this.mt); const end = Date.now() + mins * 60000; this.mt = setInterval(() => { const s = Math.round((end - Date.now()) / 1000); if (s <= 0) finish(); else if (s !== this.state.left) this.setState({ left: s }); }, 500); set({ med: 'on', left: mins * 60, pane: '', open: false, read: 0 }); },
+stopMed: () => { clearInterval(this.mt); set({ med: '' }); }, medLeft: '남은 시간 ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'), medDoneTitle: mins + '분 동안 머물렀어요',
+medWrite: () => set({ med: '', open: true, saved: '' }), medClose: () => set({ med: '' }) }; })(),
+writing: !drawNow && !(n && pane) && S.med !== 'on', open: S.open, openUp: () => { if (!S.open) set({ open: true, saved: '' }); }, rows: S.open ? 4 : 1, letter: S.kind === 1,
 kinds: ['내 속마음', '누군가에게'].map((l, i) => ({ label: l, ...chip(S.kind === i), pick: () => set({ kind: i }) })), noteShow: S.saved ? 'block' : 'none', note2: S.saved,
 reading: !!cur2, now: cur2 ? { img: pic(cur2), date: date(cur2, true), what: what(cur2), body: cur2.body } : {}, shut: () => set({ read: 0, sure: false }),
 older: () => set({ read: list[(at - 1 + list.length) % list.length].id, sure: false }), newer: () => set({ read: list[(at + 1) % list.length].id, sure: false }),
