@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교수 소개</title>
+<meta name="description" content="누구에게나 나만의 비밀정원이 필요합니다. 유하진의 명상과 함께 숨을 고르는 곳, 나비.">
+<link rel="icon" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1d2730}a:hover{color:#a33a24}
+button{font-family:inherit;cursor:pointer;border-radius:0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a33a24;outline-offset:3px}
+@keyframes fold{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+@media (prefers-reduced-motion:reduce){.wing{animation:none !important}}
+@keyframes come{0%{transform:translate(-38vw,-150px) scale(.12) rotate(-24deg);opacity:0}25%{opacity:1}55%{transform:translate(6vw,-30px) scale(.9) rotate(10deg)}82%{transform:translate(0,10px) scale(2.1)}100%{transform:none}}.come{animation:come 2.6s cubic-bezier(.3,.1,.2,1) both}.glow{position:absolute;left:50%;top:50%;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95) 0,rgba(255,224,140,.5) 32%,rgba(255,224,140,0) 68%);opacity:0;pointer-events:none}@keyframes shine{0%{opacity:0;transform:scale(.1)}30%{opacity:.7}80%{opacity:1;transform:scale(1.5)}100%{opacity:.35;transform:scale(1)}}.glow.on{animation:shine 2.6s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.late1{animation:rise .9s ease-out 2.3s both}.late2{animation:rise .9s ease-out 2.9s both}@media (prefers-reduced-motion:reduce){.come,.glow.on,.late1,.late2{animation:none !important}.glow.on{opacity:.35}}@keyframes bob{from{transform:translate(0,-7px)}to{transform:translate(5px,8px)}}.float{animation:bob 7s ease-in-out infinite alternate}.float:hover,.float:focus-within{animation-play-state:paused}@media (prefers-reduced-motion:reduce){.float{animation:none}}@keyframes sit{from{transform:scaleX(1)}to{transform:scaleX(.68)}}@keyframes veil{from{opacity:0}to{opacity:1}}.veil{animation:veil 1.4s ease-out}.soft{animation:veil .9s ease-out}@media (prefers-reduced-motion:reduce){.veil,.soft{animation:none}}.night button:focus-visible,.night a:focus-visible,.night textarea:focus-visible{outline-color:#e3b566}.night a:hover{color:#ffffff}.pale,.pale:hover{color:#1d2730 !important}
+.solid,.solid:hover{color:#ffffff !important}.foot a{color:#ffffff}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div ref="{{ root }}" style="font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 18px; line-height: 1.75; color: #1d2730; background: #f3f3f0; word-break: keep-all; overflow-wrap: break-word; overflow-x: clip">
+
+<header style="position: relative; z-index: 5; padding: 10px max(20px, 4%)">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px">
+<a href="{{ home }}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; text-decoration: none; font-family: 'Noto Serif KR', serif; font-weight: 600; font-size: 24px">
+<img src="img/52a7ee8bed5a.png" alt="" style="display: block; width: 46px; height: auto; transform: rotate(-12deg)">
+<span><span role="img" aria-label="나비" style="display: inline-flex; align-items: center; gap: .08em; white-space: nowrap"><span aria-hidden="true">나</span><svg aria-hidden="true" viewBox="0 0 14 20" style="width: .64em; height: .92em; overflow: visible"><path d="M2.5 1.5C2.5 7 11.5 8 11.5 10S2.5 13 2.5 18.5M11.5 1.5C11.5 7 2.5 8 2.5 10S11.5 13 11.5 18.5M1 1.5h12M1 18.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.6 5h4.8L7 8.6z M7 14.2l3.4 3.4H3.6z" fill="#c9772e"/></svg><span aria-hidden="true">비</span></span></span></a>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="min-height: 48px; padding: 0 18px; border: 1.5px solid #1d2730; background: transparent; color: #1d2730; font-size: 17px; font-weight: 500">{{ menuLabel }}</button></sc-if>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; flex: 0 1 {{ navBasis }}; gap: 0 26px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6"><a href="{{ n.href }}" onClick="{{ n.go }}" aria-current="{{ n.cur }}" style="text-decoration-line: {{ n.line }}; text-decoration-thickness: 2px; text-underline-offset: 8px; display: flex; align-items: center; min-height: 48px; flex: 0 0 {{ navItem }}; font-size: 17px; font-weight: 500">{{ n.label }}</a></sc-for>
+</nav>
+</sc-if>
+</div>
+</header>
+
+<section style="padding: {{ heroPad }} max(20px, 4%) {{ padY }}"><div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 72px">
+<div style="flex: 0 1 340px; min-width: {{ photoW }}; aspect-ratio: 4 / 5; max-height: {{ photoH }}; display: flex; align-items: center; justify-content: center; background: #dfe6e2; text-align: center">[교수님 사진]</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px"><h1 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 600; font-size: {{ h1Size }}; line-height: 1.35; letter-spacing: -0.03em">유하진</h1><p style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 500; font-size: 22px; line-height: 1.6">약국을 지키다 명상을 만났습니다.</p><p style="margin: 0; max-width: 600px">약학을 전공하고 약국을 운영하던 시절, 어린 아이들을 돌보며 밤늦게까지 일하다 몸과 마음이 함께 무너지는 경험을 했습니다. 그때 명상으로 건강을 되찾았고, 1997년부터 명상을 가르치고 있습니다.</p><p style="margin: 0; max-width: 600px">보건학 석사, 통합헬스케어학 박사(명상치유 전공) 학위를 받았습니다. 2019년부터 경희사이버대학교 한방건강관리학과 초빙교수로 강의하고 있으며, 기업과 공공기관에서도 명상을 지도합니다.</p></div>
+</div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 0 40px"><div style="flex: 1 1 300px; padding: 18px 0; border-top: 1.5px solid #1d2730"><dt style="font-weight: 700">학력</dt><dd style="margin: 6px 0 0">약학사<br>보건학 석사<br>통합헬스케어학 박사 (명상치유 전공)</dd></div><div style="flex: 1 1 300px; padding: 18px 0; border-top: 1.5px solid #1d2730"><dt style="font-weight: 700">경력</dt><dd style="margin: 6px 0 0">경희사이버대학교 초빙교수 (2019~현재)<br>서영대학교 외래교수 (2016~2018)<br>고려대학교 외래교수 (2000~2004)<br>힐링문화센터 원장 (1997~2004)</dd></div><div style="flex: 1 1 300px; padding: 18px 0; border-top: 1.5px solid #1d2730"><dt style="font-weight: 700">담당 과목</dt><dd style="margin: 6px 0 0">명상학 개론<br>스트레스 입문<br>통합명상</dd></div><div style="flex: 1 1 300px; padding: 18px 0; border-top: 1.5px solid #1d2730"><dt style="font-weight: 700">강의와 방송</dt><dd style="margin: 6px 0 0">기업·기관 특강 (1998~현재)<br>법무연수원, 포스코그룹, 동아제약, 대림, 현대자동차, 국토개발원, 국민연금, 국민은행, 헬스조선 암캠프, 롯데백화점, 삼성 배구단, 힐리언스, 동양 오리온스 농구단, 현대카드 외<br>방송 출연: EBS, MBC, MBC-ESPN</dd></div><div style="flex: 1 1 300px; padding: 18px 0; border-top: 1.5px solid #1d2730"><dt style="font-weight: 700">저서와 연구</dt><dd style="margin: 6px 0 0">『숨만 쉬어도 셀프 힐링』 (판미동, 2014)<br>중년여성 대상 우울 감소 프로그램의 효과에 대한 메타분석 (인문사회21, 2023) 외</dd></div><div style="flex: 1 1 300px; padding: 18px 0; border-top: 1.5px solid #1d2730"><dt style="font-weight: 700">글과 영상</dt><dd style="margin: 6px 0 0"><a href="https://brunch.co.kr/@1c20e17d4b324a7" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px">브런치</a><br><a href="https://www.youtube.com/@yhj1965" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px">유튜브 잠시멈춤</a></dd></div></dl>
+
+</div></section>
+
+<section id="ask" style="padding: {{ padY }} max(20px, 4%); background: #e9e6de">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div id="ask" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div><h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 600; font-size: {{ h2Size }}; line-height: 1.4; letter-spacing: -0.02em">문의하기</h2><p style="margin: 10px 0 0">상담이나 강의가 필요하시면 아래에 남겨 주세요. 회원가입 없이 문의하실 수 있으며, 유하진 교수가 직접 확인한 뒤 답변드립니다.</p></div>
+<div><h3 style="margin: 0; font-size: 21px">1:1 상담</h3><p style="margin: 4px 0 0">혼자 감당하기 어려운 고민을 글이나 화상으로 상담합니다. 기본적으로 무료이며, 여러 차례 상담을 원하시면 비용을 안내해 드립니다.</p></div>
+<div><h3 style="margin: 0; font-size: 21px">기관 강의와 특강</h3><p style="margin: 4px 0 0">기업, 학교, 공공기관을 직접 찾아가 강의합니다. 희망 일시, 희망 주제, 예상 인원을 함께 적어 주세요.</p></div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: {{ panelPad }}; background: #ffffff; border-radius: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="문의 종류" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ askKinds }}" as="k" hint-placeholder-count="2"><button onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #1d2730; border-radius: 0; background: {{ k.bg }}; color: {{ k.fg }}; font-size: 17px; font-weight: 500">{{ k.label }}</button></sc-for></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 500">{{ askWho }}
+<input id="askname" value="{{ askName }}" onChange="{{ typeAskName }}" autocomplete="name" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1.5px solid #66727a; border-radius: 0; background: #ffffff; color: #1d2730; font: inherit; font-weight: 400"></label>
+<sc-if value="{{ askIsOrg }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 8px; font-weight: 500">담당자명
+<input id="askperson" value="{{ askPerson }}" onChange="{{ typeAskPerson }}" autocomplete="name" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1.5px solid #66727a; border-radius: 0; background: #ffffff; color: #1d2730; font: inherit; font-weight: 400"></label></sc-if>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 500">연락처 (이메일 또는 전화번호)
+<input id="askcontact" value="{{ askContact }}" onChange="{{ typeAskContact }}" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1.5px solid #66727a; border-radius: 0; background: #ffffff; color: #1d2730; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 500">문의 내용
+<textarea id="question" rows="5" value="{{ question }}" onChange="{{ typeQuestion }}" placeholder="{{ askHint }}" style="box-sizing: border-box; width: 100%; padding: 16px 18px; border: 1.5px solid #66727a; border-radius: 0; background: #ffffff; color: #1d2730; font: inherit; font-weight: 400; resize: vertical"></textarea></label>
+<p role="status" style="margin: 0; min-height: 26px; font-size: 16px; color: #a33a24">{{ askNote }}</p>
+<button onClick="{{ sendQuestion }}" style="align-self: flex-start; min-height: 54px; padding: 0 28px; border: 0; border-radius: 0; background: #1d2730; color: #ffffff; font-size: 18px; font-weight: 700">문의 보내기</button>
+<p style="margin: 0; font-size: 16px; color: #4c5860">문의 내용은 외부에 공개되지 않습니다.</p>
+</sc-if>
+<sc-if value="{{ asked }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 23px; line-height: 1.6">문의가 접수되었습니다.</p><p style="margin: 0">남겨 주신 연락처로 빠른 시일 안에 답변드리겠습니다.</p><button onClick="{{ askAgain }}" style="align-self: flex-start; min-height: 48px; padding: 0 22px; border: 1.5px solid #1d2730; border-radius: 0; background: #ffffff; color: #1d2730; font-size: 17px; font-weight: 500">추가로 문의하기</button></sc-if>
+</div>
+</div>
+</section>
+
+<footer class="foot" style="padding: 48px max(20px, 4%) 56px; background: #1d2730; color: #ffffff">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px">
+<p style="margin: 0; flex: 1 1 260px; font-family: 'Noto Serif KR', serif; font-size: 23px; line-height: 1.6">누구나, 매일, 편안하게.<br><span role="img" aria-label="나비" style="display: inline-flex; align-items: center; gap: .08em; white-space: nowrap"><span aria-hidden="true">나</span><svg aria-hidden="true" viewBox="0 0 14 20" style="width: .64em; height: .92em; overflow: visible"><path d="M2.5 1.5C2.5 7 11.5 8 11.5 10S2.5 13 2.5 18.5M11.5 1.5C11.5 7 2.5 8 2.5 10S11.5 13 11.5 18.5M1 1.5h12M1 18.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.6 5h4.8L7 8.6z M7 14.2l3.4 3.4H3.6z" fill="#c9772e"/></svg><span aria-hidden="true">비</span></span></p>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-wrap: wrap; gap: 0 26px"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><a href="{{ n.href }}" onClick="{{ n.go }}" style="display: flex; align-items: center; min-height: 44px; font-size: 17px; text-underline-offset: 5px">{{ n.label }}</a></sc-for></div>
+<p style="margin: 0; font-size: 16px">COPYRIGHT © 2027 유하진. All rights reserved.</p></div>
+</div>
+</footer>
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.rootEl = null; this.heroEl = null; this.flyEl = null; this.bloomEl = null; this.detailEl = null; this.sunEl = null; this.sun = (e) => { this.sunEl = e; };
+this.root = (e) => { this.rootEl = e; }; this.hero = (e) => { this.heroEl = e; }; this.fly = (e) => { this.flyEl = e; };
+this.bloom = (e) => { this.bloomEl = e; }; this.detail = (e) => { this.detailEl = e; };
+this.pos = null;
+this.state = { narrow: !!props.compact, menu: false, need: -1, sel: -1, needText: '', own: '', urgent: false, say: 0, ses: '', feels: [], feelText: '', breath: 0, sound: false, story: -1, mood: 0, draft: '', replyTo: null, replyDraft: '', cat: 0, vid: 0, part: 0, question: '', asked: false, prog: 0,
+posts: [
+{ id: 1, mood: '지쳤어요', when: '10분 전', text: '퇴근길에 괜히 눈물이 났어요. 별일도 없었는데요.', replies: ['별일 없이도 지칠 수 있어요. 오늘은 일찍 쉬어요.'], c: [12, 7, 9], on: [] },
+{ id: 2, mood: '고마워요', when: '1시간 전', text: '아침에 3분 숨쉬기를 일주일째 하고 있어요. 저에게 고맙다고 말해 주고 싶어요.', replies: [], c: [21, 15, 4], on: [] },
+...('about' === 'home' ? [{ id: 3, mood: '평온해요', when: '3시간 전', text: '점심시간에 1분 명상을 해 봤어요. 어깨에 힘이 들어가 있었다는 걸 처음 알았어요.', replies: [], c: [9, 11, 3], on: [] }] : [])
+] };
+}
+componentDidMount() {
+const fit = () => { if (!this.rootEl) return; const n = this.rootEl.clientWidth < 860; if (n !== this.state.narrow) this.setState({ narrow: n }); };
+fit();
+if ('about' === 'home') { try { const a = Number(localStorage.getItem('q3aim')); if (Date.now() - a < 5000) { localStorage.removeItem('q3aim'); this.aimT = setTimeout(() => { this.setState({ flow: 2 }, () => setTimeout(() => { const q = this.rootEl && this.rootEl.querySelector('#flow'); if (q) q.scrollIntoView(); }, 90)); }, 350); } } catch (e) {} }
+if (window.ResizeObserver && this.rootEl) { this.ro = new ResizeObserver(fit); this.ro.observe(this.rootEl); }
+this.onKey = (e) => this.keys(e); document.addEventListener('keydown', this.onKey);
+this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+const step = (t) => { this.move(t); this.raf = requestAnimationFrame(step); };
+this.raf = requestAnimationFrame(step);
+}
+componentWillUnmount() { cancelAnimationFrame(this.raf); clearTimeout(this.aimT); if (this.ro) this.ro.disconnect(); if (this.ac) this.ac.close(); document.removeEventListener('keydown', this.onKey); document.documentElement.style.overflow = ''; }
+begin() {
+this.back = document.activeElement; this.t0 = null; this.k = null;
+document.documentElement.style.overflow = 'hidden';
+this.setState({ ses: 'ready', breath: 0, feels: [], feelText: '', feelNote: '' }, () => { if (this.dialogEl) this.dialogEl.focus(); });
+this.soundOn();
+}
+end() {
+document.documentElement.style.overflow = ''; this.soundOff();
+this.setState({ ses: '' }, () => { if (this.back && this.back.focus) this.back.focus({ preventScroll: true }); });
+}
+keys(e) {
+if (!this.state.ses || !this.dialogEl) return;
+if (e.key === 'Escape') return this.end();
+if (e.key !== 'Tab') return;
+const a = [...this.dialogEl.querySelectorAll('button,a,textarea')], at = a.indexOf(document.activeElement);
+if (!a.length) return;
+if (e.shiftKey && at <= 0) { e.preventDefault(); a[a.length - 1].focus(); } else if (!e.shiftKey && at === a.length - 1) { e.preventDefault(); a[0].focus(); }
+}
+move(t) {
+const still = this.mq && this.mq.matches, ses = this.state.ses, wave = (v) => 0.5 - 0.5 * Math.cos(Math.PI * v);
+if (this.sunEl) { const q = (t / 1000) % 10, e = q < 4 ? q / 4 : 1 - (q - 4) / 6; this.sunEl.style.transform = 'scale(' + (still ? 1 : 0.95 + 0.05 * wave(e)).toFixed(4) + ')'; if (this.wispEl) { this.wispEl.style.opacity = still ? '0.5' : (q < 4 ? 0.95 * Math.sin(Math.PI * q / 4) : 0).toFixed(3); this.wispEl.style.transform = still ? 'none' : 'translateX(' + (q < 4 ? 6 - 14 * q / 4 : 6).toFixed(2) + '%) scaleX(' + (q < 4 ? 0.7 + 0.3 * q / 4 : 0.7).toFixed(3) + ')'; } }
+if (ses !== 'ready' && ses !== 'breathe') return;
+if (this.t0 == null) this.t0 = t;
+const gone = (t - this.t0) / 1000 - 5;
+if (gone >= 60) { if (this.gain) this.gain.gain.setTargetAtTime(0.8, this.ac.currentTime, 1.5); this.setState({ ses: 'feel' }, () => { if (this.dialogEl) this.dialogEl.focus(); }); return; }
+let e = 0;
+if (gone >= 0) {
+const q = gone % 10, inn = q < 4; e = inn ? q / 4 : 1 - (q - 4) / 6;
+if (ses === 'ready' || this.state.breath !== (inn ? 0 : 1)) this.setState({ ses: 'breathe', breath: inn ? 0 : 1 });
+if (this.barEl) this.barEl.style.transform = 'scaleX(' + (gone / 60).toFixed(4) + ')';
+}
+if (this.orbEl) { if (still) { this.orbEl.style.transform = 'scale(.8)'; this.orbEl.style.opacity = (0.6 + 0.4 * wave(e)).toFixed(3); } else this.orbEl.style.transform = 'scale(' + (0.5 + 0.5 * wave(e)).toFixed(4) + ')'; }
+}
+meadow(ac) {
+const sr = ac.sampleRate, L = 12, n = sr * L, buf = ac.createBuffer(2, n, sr), TAU = Math.PI * 2;
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+for (let ch = 0; ch < 2; ch++) {
+const d = buf.getChannelData(ch), x = sr, w = new Float32Array(n + x); let a = 0, b = 0;
+for (let i = 0; i < n + x; i++) { a += 0.06 * (rnd() * 2 - 1 - a); b += 0.004 * (a - b); w[i] = a - b; }
+for (let i = 0; i < n; i++) { const m = i < x ? i / x : 1, v = i < x ? w[i] * Math.sqrt(m) + w[n + i] * Math.sqrt(1 - m) : w[i]; d[i] = v * 0.22 * (0.7 + 0.3 * Math.sin(TAU * 2 * i / n)); }
+}
+const bug = (f, pan, vol, every, pulses, gap, from) => {
+for (let s = from; s < L - 0.6; s += every * (0.88 + 0.24 * rnd())) { const loud = vol * (0.65 + 0.35 * rnd());
+for (let p = 0; p < pulses; p++) { const at = Math.floor((s + p * gap) * sr), len = Math.floor(gap * 0.72 * sr);
+for (let i = 0; i < len && at + i < n; i++) { const env = Math.sin(Math.PI * i / len) ** 2, v = loud * env * Math.sin(TAU * f * i / sr); buf.getChannelData(0)[at + i] += v * Math.cos(pan * Math.PI / 2); buf.getChannelData(1)[at + i] += v * Math.sin(pan * Math.PI / 2); } } }
+};
+bug(3900, 0.22, 0.045, 1.05, 4, 0.042, 0.2); bug(3450, 0.8, 0.032, 1.6, 6, 0.036, 0.7); bug(2700, 0.55, 0.02, 2.9, 14, 0.05, 1.4);
+return buf;
+}
+soundOn() {
+const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+if (!this.ac) { const ac = this.ac = new A(), src = ac.createBufferSource(); this.gain = ac.createGain(); this.gain.gain.value = 0; src.buffer = this.meadow(ac); src.loop = true; src.connect(this.gain); this.gain.connect(ac.destination); src.start(); }
+clearTimeout(this.offT); this.ac.resume(); this.gain.gain.setTargetAtTime(2, this.ac.currentTime, 1.2); this.setState({ sound: true });
+}
+soundOff() {
+if (!this.ac) return;
+this.gain.gain.setTargetAtTime(0, this.ac.currentTime, 0.3); clearTimeout(this.offT); this.offT = setTimeout(() => { if (this.ac) this.ac.suspend(); }, 1600); this.setState({ sound: false });
+}
+keep() {
+const S = this.state, picked = S.feels.join(', '), text = S.feelText.trim();
+if (!picked && !text) return this.setState({ feelNote: '느낌을 하나 고르거나 한 줄 적어 주세요.' });
+const d = new Date(), body = [picked, text].filter(Boolean).join('\n');
+try { const k = JSON.parse(localStorage.getItem('q3feel') || '{}'); localStorage.setItem('q3feel', JSON.stringify({ at: Date.now(), list: [{ head: (d.getMonth() + 1) + '월 ' + d.getDate() + '일, 1분 명상을 하고', body }, ...(k.list || [])] })); } catch (e) {}
+this.setState({ ses: 'kept', keptText: body }, () => { if (this.dialogEl) this.dialogEl.focus(); });
+}
+renderVals() {
+const PAGE = 'about', to = (x) => ({ Home4: 'index.html', Why4: 'why.html', Now4: 'now.html', About4: 'about.html', Room4: 'room.html' })[x];
+const aim = () => { try { localStorage.setItem('q3aim', String(Date.now())); } catch (e) {} };
+const S = this.state, set = (o) => this.setState(o), ink = '#1d2730', n = S.narrow;
+const chip = (on) => ({ on, bg: on ? ink : '#ffffff', fg: on ? '#ffffff' : ink });
+const YT = { '-PNgSQvyD00': ['명상이란, 채널 숨 방송 자료', '', 'img/3d55c3a2db81.jpg'], '01oLT3M3Iis': ['내 몸의 온도감의 차이 알아차리기', '5분 48초', 'img/f89e17ee3a44.jpg'], '6Ds_vpqKZek': ['나의 피난처, 안전기지에 대한 감각', '5분 47초', 'img/69d5a94de8cd.jpg'], 'F27AjwNOWHQ': ['어린 나, 지혜의 나, 통찰의 나', '6분 52초', 'img/023f1f2e079d.jpg'], 'H4tarMYampA': ['의지력 열어가기 가이드 명상', '3분 44초', 'img/ba03b5a2d24b.jpg'], 'J8QYKDt1lrM': ['나는 어떨 때 분노하는가', '8분 19초', 'img/ece98204aeec.jpg'], 'NwbSNcoCbbA': ['내 몸의 긴장과 이완의 정도 알아차리기', '7분 5초', 'img/c9446e92a4d5.jpg'], '_VujesbN_Xg': ['바디스캐닝', '13분 45초', 'img/0c2df31269c0.jpg'], 'gUGTpctvVJM': ['숨과 숨 사이 공간 자각하기', '5분 27초', 'img/bc3c60ea9e02.jpg'], 'gyh5Q8I2dI4': ['불편한 사람 대 편안한 사람', '6분 39초', 'img/c989339da1ef.jpg'], 'j7hpF5zEHLM': ['마음챙김 훈련', '7분 41초', 'img/d4eed3979f5a.jpg'], 'lpjO1PX1Cs4': ['이완 경험', '10분 1초', 'img/1572ad26e0dd.jpg'], 'n3ldzbcE57g': ['생각 관찰하기', '11분 23초', 'img/4368d8305cce.jpg'], 'qBKDzN_5PhM': ['나에게 자원이 되는 것들', '6분 45초', 'img/fe0efec1c70f.jpg'], 'r63cu6TOLzs': ['세 개의 센터 안정화 호흡 가이드 명상', '5분 43초', 'img/dd1230a78b42.jpg'], 'sB5Sn9gxmck': ['생각에 따라 달라지는 내 몸의 감각', '8분 1초', 'img/a9eea35128c4.jpg'], 'tM0v-C-auMw': ['내 몸을 색으로 표현하기', '6분 50초', 'img/d3e3d2b766ce.jpg'], 'wVCPmze3AA4': ['나는 어떨 때 기뻐하는가', '7분 41초', 'img/e4a153516f3d.jpg'] };
+const yt = (id) => ({ title: YT[id][0], time: YT[id][1], img: YT[id][2], href: 'https://www.youtube.com/watch?v=' + id });
+const V = { res: ['qBKDzN_5PhM', '나에게 자원이 되는 것들', '6분 45초'], safe: ['6Ds_vpqKZek', '나의 피난처, 안전기지에 대한 감각', '5분 47초'], will: ['H4tarMYampA', '의지력 열어가기 가이드 명상', '3분 44초'], joy: ['wVCPmze3AA4', '나는 어떨 때 기뻐하는가', '7분 41초'], wise: ['F27AjwNOWHQ', '어린 나, 지혜의 나, 통찰의 나', '6분 52초'], relax: ['lpjO1PX1Cs4', '이완 경험', '10분 1초'], color: ['tM0v-C-auMw', '내 몸을 색으로 표현하기', '6분 50초'], scan: ['_VujesbN_Xg', '바디스캐닝', '13분 45초'], tense: ['NwbSNcoCbbA', '내 몸의 긴장과 이완의 정도 알아차리기', '7분 5초'], gap: ['gUGTpctvVJM', '숨과 숨 사이 공간 자각하기', '5분 27초'], three: ['r63cu6TOLzs', '세 개의 센터 안정화 호흡 가이드 명상', '5분 43초'], think: ['n3ldzbcE57g', '생각 관찰하기', '11분 23초'] };
+const needs = [
+['응원이 필요해요', ['res', 'will', 'joy', 'wise'], [['파도를 멈출 수는 없지만, 파도 타는 법은 배울 수 있습니다.', '존 카밧진'], ['진흙이 없으면 연꽃도 없습니다.', '틱낫한']]],
+['위로받고 싶어요', ['safe', 'wise', 'relax', 'color'], [['나에게는 감정이 있지만, 나는 감정이 아닙니다.', '켄 윌버, 『무경계』'], ['상처는 빛이 당신에게 들어오는 자리입니다.', '루미']]],
+['쉬고 싶어요', ['scan', 'relax', 'tense', 'gap'], [['숨을 들이쉬며 몸을 고요히 하고, 숨을 내쉬며 미소 짓습니다.', '틱낫한'], ['당신은 하늘입니다. 나머지는 모두 날씨일 뿐입니다.', '페마 초드론']]],
+['용기가 필요해요', ['will', 'three', 'res', 'think'], [['두려움은 진실에 가까이 다가갈 때 생기는 자연스러운 반응입니다.', '페마 초드론'], ['천 리 길도 발밑에서 시작됩니다.', '노자, 『도덕경』']]]];
+const keeps = S.keeps || (() => { try { return JSON.parse(localStorage.getItem('q3keep') || '[]'); } catch (e) { return []; } })();
+const goFlow = (k) => { set({ flow: k, menu: false }); setTimeout(() => { const q = this.rootEl && this.rootEl.querySelector('#flow'); if (q) q.scrollIntoView({ behavior: this.mq && this.mq.matches ? 'auto' : 'smooth' }); }, 90); };
+const PICS = ['img/705e020b44e3.jpg', 'img/b317cf320bf7.jpg', 'img/1b2ded343e78.jpg', 'img/986cee0b6d2f.jpg'];
+const URGENT = /죽고 *싶|죽을래|자살|자해|사라지고 *싶|살기 *싫|살고 *싶지|끝내고 *싶/;
+const sense = (s) => (URGENT.test(s) ? 1 : /떨|무서|무섭|두려|두렵|불안|용기|도전|발표|면접|시험|시작/.test(s) ? 3 : /슬프|슬퍼|외로|외롭|울|눈물|속상|상처|미안|위로|그리|헤어|서운|우울|힘들/.test(s) ? 1 : /쉬|피곤|지쳤|지쳐|지친|졸|잠|바쁘|번아웃|쉼|아무것도/.test(s) ? 2 : 0);
+const sendNeed = () => { const s = S.needText.trim(); if (!s && S.sel < 0) return set({ needNote: '하나를 고르거나 한 줄 적어 주세요.' }); set({ need: s ? sense(s) : S.sel, own: s, urgent: URGENT.test(s), say: Math.floor(Math.random() * 2), story: -1, needNote: '' }); };
+const FEEL = ['몸이 따뜻해졌어요', '어깨가 풀렸어요', '숨이 편해졌어요', '머리가 가벼워졌어요', '졸음이 왔어요', '가슴이 답답했어요', '딴생각이 많았어요', '잘 모르겠어요'];
+const stories = [['img/705e020b44e3.jpg', '30초', '하루를 여는 첫 숨'], ['img/b317cf320bf7.jpg', '28초', '걸으며 내 발을 느껴 보기'], ['img/1b2ded343e78.jpg', '35초', '잠들기 전, 오늘을 내려놓기'], ['img/986cee0b6d2f.jpg', '31초', '흔들려도 괜찮은 마음']];
+const BAD = /씨발|시발|씨팔|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|지랄|좆|존나|졸라|개새|새끼|꺼져|닥쳐|미친 *[놈년]|죽어라|뒤져|https?:|www\.|\d{2,3}[- ]?\d{3,4}[- ]?\d{4}|카톡|텔레그램|대출|도박|카지노/;
+const moods = ['평온해요', '지쳤어요', '불안해요', '고마워요', '외로워요'];
+const faces = [['img/2f0e0da43cf7.webp', '공감해요'], ['img/ee6820fe3499.webp', '평온을 보내요'], ['img/113355c5d50f.webp', '힘내요']];
+const upd = (id, fn) => set({ posts: S.posts.map((p) => (p.id === id ? fn(p) : p)) });
+const cats = [
+['img/113355c5d50f.webp', '명상가이드', '처음이라면 여기서 시작하세요. 주제별로 모은 유튜브 강의를 따라 하면 됩니다.', ['r63cu6TOLzs', '_VujesbN_Xg']],
+['img/0d770a76b2c3.webp', '명상이란', '대학 강의 내용을 쉽게 풀었어요. 명상이 무엇이고 왜 하는지 차근차근 알려 드립니다.', ['-PNgSQvyD00', 'j7hpF5zEHLM']],
+['img/ee6820fe3499.webp', '마음챙김명상', '지금 이 순간 몸과 마음에서 일어나는 일을 판단 없이 바라봅니다. 차크라를 따라 몸의 감각을 느껴 봅니다.', ['01oLT3M3Iis', 'gUGTpctvVJM']],
+['img/5e4a8aa250ad.webp', '뇌 씻어내기', '꼬리를 무는 생각을 물에 흘려보내듯 놓아주는 시간입니다. 머리가 복잡한 날에 권합니다.', ['n3ldzbcE57g', 'sB5Sn9gxmck']],
+['img/b2f3aafeb0cf.webp', '정화명상', '맑은 물과 빛을 떠올리며 마음에 쌓인 감정을 씻어 냅니다.', ['J8QYKDt1lrM', 'lpjO1PX1Cs4']],
+['img/2f0e0da43cf7.webp', '자애명상', '나에게, 그리고 다른 이에게 따뜻한 마음을 보냅니다.', ['gyh5Q8I2dI4', '6Ds_vpqKZek']]
+];
+const parts = [['신경망', '천천히 길게 내쉬는 호흡은 몸을 쉬게 하는 부교감신경의 활동과 이어져 있습니다. 머리에서 척추를 따라 온몸으로 뻗은 신경이 이 신호를 나릅니다.'], ['호르몬 분비', '스트레스를 받으면 뇌하수체가 신호를 보내고, 부신에서 코르티솔이 나옵니다. 명상 연구에서 자주 살펴보는 호르몬입니다.'], ['세포 구조', '세포는 핵과 미토콘드리아 같은 작은 기관으로 이루어져 있습니다. 신경과 호르몬이 보낸 신호를 받아 몸의 변화를 만듭니다.']];
+const ps = [['기업체', '일하는 사람의 스트레스를 다루는 사내 명상 교육입니다.', '호흡 명상, 자리에서 하는 짧은 명상, 감정 다루기', '긴장을 알아차리고 스스로 쉬는 법을 익힙니다.'], ['특강', '한 번의 만남으로 명상을 경험하는 공개 강의입니다.', '명상 이야기, 함께 해 보는 명상, 질문과 답', '명상이 처음인 사람도 혼자 시작할 수 있습니다.'], ['공공기관', '시민과 직원이 함께하는 마음 건강 프로그램입니다.', '스트레스 이해, 마음챙김명상, 자애명상', '일상에서 이어 갈 수 있는 습관을 만듭니다.']];
+const c = cats[S.cat], g = ps[S.prog];
+return {
+root: this.root, sun: this.sun, breath: S.breath ? '내쉬고' : '들이쉬고', h2Size: n ? '28px' : '34px', heroH: n ? '960px' : '830px', heroPad: n ? '24px' : '72px', sunRight: n ? 'calc(50% - 130px)' : '9%', sunTop: n ? '550px' : '190px', sunW: n ? '260px' : '440px', groundH: n ? '230px' : '190px', breathTop: n ? '450px' : '250px', hero: this.hero, fly: this.fly, bloom: this.bloom, detail: this.detail,
+brand: this.props.brandName ?? '나.비', roomHref: to('Room4'),
+narrow: n, padY: n ? '56px' : '84px', catMin: n ? '140px' : '140px', catGap: n ? '10px' : '16px', catFont: n ? '16px' : '18px', figDir: n ? 'row' : 'column', figImg: n ? '112px' : '190px', figPull: n ? '-10px' : '-22px', figGap: n ? '28px 36px' : '40px 36px', showNav: !n || S.menu, navBasis: n ? '100%' : 'auto', navItem: n ? 'calc(50% - 13px)' : 'auto', menuOpen: S.menu, menuLabel: S.menu ? '닫기' : '메뉴',
+toggleMenu: () => set({ menu: !S.menu }), closeMenu: () => set({ menu: false }),
+nav: [['learn', '명상 고르기', PAGE === 'home' ? '#learn' : to('Home4')], ['why', '명상과 과학', to('Why4')], ['room', '나의 방', to('Room4')], ['now', '마음 나누기', to('Now4')], ['about', '교수 소개', to('About4')]].map((x) => ({ href: x[2], label: x[1], cur: PAGE === x[0] ? 'page' : 'false', go: () => { if (x[0] === 'learn' && PAGE !== 'home') aim(); if (x[0] === 'learn' && PAGE === 'home') return goFlow(2); set({ menu: false }); }, line: PAGE === x[0] ? 'underline' : 'none' })),
+h1Size: n ? (PAGE === 'home' ? '32px' : '34px') : PAGE === 'home' ? '52px' : '46px', bloomRight: n ? '5%' : '13%', bloomW: n ? '122px' : '170px', roomPad: n ? '400px' : '40px', roomImgH: n ? '380px' : '100%', panelPad: n ? '24px 20px' : '36px 40px',
+choosing: S.need < 0, picked: S.need >= 0, unpick: () => set({ need: -1, sel: -1, story: -1, own: '', needText: '', urgent: false, needNote: '' }), needNote: S.needNote || '', nabiLabel: S.need < 0 ? '나비' : '나비에게 다시 말하기', storyNabi: n ? '118px' : '150px', sayFont: n ? '24px' : '32px', urgent: S.urgent,
+floatGap: n ? '14px 12px' : '20px 30px', floatH: n ? '56px' : '68px', floatPad: n ? '20px' : '32px', floatFont: n ? '18px' : '21px',
+needs: needs.map((x, i) => { const on = S.sel === i; return { label: x[0], on, bg: on ? ink : '#ffffff', fg: on ? '#ffffff' : ink, drop: (n ? [0, 10, 2, 12] : [6, 34, 0, 26])[i] + 'px', dur: [6.5, 7.8, 7.1, 8.4][i] + 's', lag: -[0, 2.6, 4.9, 1.4][i] + 's', pick: () => set({ sel: on ? -1 : i, needText: '', needNote: '' }) }; }),
+needText: S.needText, typeNeed: (e) => set({ needText: e.target.value, sel: -1, needNote: '' }), keyNeed: (e) => { if (e.key === 'Enter' && !(e.nativeEvent || e).isComposing) sendNeed(); }, sendNeed,
+words: S.need < 0 ? '' : S.urgent ? '많이 힘들었겠어요. 혼자 견디지 않아도 됩니다.' : needs[S.need][2][S.say][0], by: S.need < 0 || S.urgent ? '' : needs[S.need][2][S.say][1], safe: !S.urgent,
+tales: S.need < 0 ? [] : needs[S.need][1].map((k, i) => { const kept = keeps.some((z) => z.id === V[k][0]); return { img: YT[V[k][0]][2], title: V[k][1], time: V[k][2], href: 'https://www.youtube.com/watch?v=' + V[k][0], kept, keepLabel: kept ? '담았어요' : '담아 두기', bg: kept ? ink : '#ffffff', fg: kept ? '#ffffff' : ink, keep: () => { const l = kept ? keeps.filter((z) => z.id !== V[k][0]) : [{ id: V[k][0], title: V[k][1], time: V[k][2] }, ...keeps]; try { localStorage.setItem('q3keep', JSON.stringify(l)); } catch (e) {} set({ keeps: l }); } }; }),
+days: [['마음이 들뜨고 불안할 때', 'r63cu6TOLzs', '머리, 가슴, 배의 중심을 잡아 들뜬 마음을 가라앉힙니다.'], ['몸의 긴장을 풀고 싶을 때', '_VujesbN_Xg', '몸 구석구석의 감각을 있는 그대로 살피며 긴장을 풉니다.'], ['생각이 많을 때', 'n3ldzbcE57g', '떠오르는 생각을 따라가지 않고 가만히 바라봅니다.']].map((x) => ({ when: x[0], what: x[2], ...yt(x[1]) })), aboutHref: to('About4'),
+wisp: (e) => { this.wispEl = e; },
+nabiCls: S.need >= 0 ? 'come' : '', glowCls: S.need >= 0 ? 'glow on' : 'glow',
+started: (S.flow || 0) > 0, st1: S.flow === 1, st2: S.flow === 2, st3: S.flow === 3,
+startFlow: () => goFlow(S.flow || 1),
+steps: ['나비가 전하는 말', '어떤 명상이 필요하세요?', '당신의 비밀정원'].map((l, i) => ({ label: l, no: i + 1, on: S.flow === i + 1, cur: S.flow === i + 1 ? 'step' : 'false', bg: S.flow === i + 1 ? ink : 'transparent', fg: S.flow === i + 1 ? '#ffffff' : ink, go: () => goFlow(i + 1) })),
+hasNext: S.flow === 1 || S.flow === 2, nextLabel: S.flow === 1 ? '다음: 어떤 명상이 필요하세요?' : '다음: 당신의 비밀정원', nextFlow: () => goFlow((S.flow || 1) + 1),
+
+inSession: !!S.ses, breathing: S.ses === 'ready' || S.ses === 'breathe', feeling: S.ses === 'feel', keptNow: S.ses === 'kept', sesH: typeof window !== 'undefined' && window.innerHeight > 1800 ? '900px' : '100%', orbW: n ? 'min(300px, 46vh)' : 'min(440px, 54vh)',
+dialog: (e) => { this.dialogEl = e; }, orb: (e) => { this.orbEl = e; }, bar: (e) => { this.barEl = e; },
+cue: S.ses === 'ready' ? '' : S.breath ? '내쉬고' : '들이쉬고', guide: S.ses === 'ready' ? '편하게 앉아 어깨에 힘을 빼 보세요. 곧 시작합니다.' : '',
+startRest: () => this.begin(), closeRest: () => this.end(), soundLabel: S.sound ? '소리 끄기' : '소리 켜기', toggleSound: () => (S.sound ? this.soundOff() : this.soundOn()),
+feels: FEEL.map((l) => { const on = S.feels.includes(l); return { label: l, on, bg: on ? '#f3f3f0' : 'transparent', fg: on ? ink : '#ffffff', pick: () => set({ feelNote: '', feels: on ? S.feels.filter((z) => z !== l) : [...S.feels, l] }) }; }),
+feelText: S.feelText, typeFeel: (e) => set({ feelText: e.target.value, feelNote: '' }), feelNote: S.feelNote || '', keepFeel: () => this.keep(), keptText: S.keptText || '',
+nowHref: to('Now4'), nabiW: n ? '92px' : '136px', home: PAGE === 'home' ? '#top' : to('Home4'), why: to('Why4'), choose: to('Home4'), toLearn: aim, btnPad: n ? '20px' : '28px', btnFont: n ? '17px' : '18px', topEnd: n ? '32px' : '48px', photoW: n ? '100%' : '260px', photoH: n ? '300px' : '425px',
+stories: stories.map((s, i) => ({ img: s[0], time: S.story === i ? '재생 중' : s[1], title: s[2], on: S.story === i, ring: S.story === i ? '4px' : '0px', pick: () => set({ story: S.story === i ? -1 : i }) })),
+moods: moods.map((m, i) => ({ label: m, ...chip(S.mood === i), pick: () => set({ mood: i }) })),
+draft: S.draft, typeDraft: (e) => set({ draft: e.target.value, held: S.held === 'urgent' ? 'urgent' : '' }),
+addPost: () => { const t = S.draft.trim(); if (!t) return; if (URGENT.test(t)) return set({ draft: '', held: 'urgent' }); if (BAD.test(t)) return set({ held: 'bad' }); set({ draft: '', held: '', posts: [{ id: Date.now(), mood: moods[S.mood], when: '방금', text: S.draft.trim(), replies: [], c: [0, 0, 0], on: [] }, ...S.posts] }); },
+posts: S.posts.map((p) => ({ ...p, hug: { on: p.on.includes(0), n: p.c[0] + (p.on.includes(0) ? 1 : 0), line: p.on.includes(0) ? '#a93f28' : '#8b979c', add: () => upd(p.id, (q) => ({ ...q, on: q.on.includes(0) ? q.on.filter((z) => z !== 0) : [...q.on, 0] })) }, replying: S.replyTo === p.id, openReply: () => set({ replyTo: S.replyTo === p.id ? null : p.id, replyDraft: '' }),
+sendReply: () => { const t = S.replyDraft.trim(); if (t && (BAD.test(t) || URGENT.test(t))) return set({ replyHeld: true }); if (t) set({ replyHeld: false, replyTo: null, replyDraft: '', posts: S.posts.map((q) => (q.id === p.id ? { ...q, replies: [...q.replies, S.replyDraft.trim()] } : q)) }); },
+reacts: faces.map((f, i) => { const on = p.on.includes(i); return { img: f[0], label: f[1], on, n: p.c[i] + (on ? 1 : 0), line: on ? '#a93f28' : '#c3cac9', add: () => upd(p.id, (q) => ({ ...q, on: on ? q.on.filter((z) => z !== i) : [...q.on, i] })) }; }) })),
+replyDraft: S.replyDraft, typeReply: (e) => set({ replyDraft: e.target.value, replyHeld: false }), replyHeld: !!S.replyHeld, heldBad: S.held === 'bad', heldUrgent: S.held === 'urgent',
+cats: cats.map((k, i) => ({ img: k[0], when: ['처음이라면', '명상이 궁금하면', '지금에 머물고 싶으면', '생각이 많으면', '감정이 쌓였으면', '누군가 미우면'][i], name: k[1], on: S.cat === i, line: S.cat === i ? '#a93f28' : 'transparent', pick: () => { set({ cat: i, vid: 0 }); if (n && this.detailEl) this.detailEl.scrollIntoView({ block: 'nearest', behavior: this.mq && this.mq.matches ? 'auto' : 'smooth' }); } })),
+cat: { name: c[1], text: c[2], items: c[3].map((k, i) => ({ title: YT[k][0] + (YT[k][1] ? ' (' + YT[k][1] + ')' : ''), img: YT[k][2], href: 'https://www.youtube.com/watch?v=' + k, on: S.vid === i, pick: () => set({ vid: S.vid === i ? -1 : i }) })) },
+parts: parts.map((b, i) => ({ label: b[0], ...chip(S.part === i), pick: () => set({ part: i }) })), partText: parts[S.part][1],
+nerve: S.part === 0 ? 1 : 0, hormone: S.part === 1 ? 1 : 0, cell: S.part === 2 ? 1 : 0,
+question: S.question, typeQuestion: (e) => set({ question: e.target.value }), asking: !S.asked, asked: S.asked, askName: S.askName || '', askContact: S.askContact || '', askNote: S.askNote || '', typeAskName: (e) => set({ askName: e.target.value, askNote: '' }), typeAskContact: (e) => set({ askContact: e.target.value, askNote: '' }), askOrg: () => set({ askKind: 1, asked: false }), askWho: S.askKind === 1 ? '기관명' : '이름', askIsOrg: S.askKind === 1, askPerson: S.askPerson || '', typeAskPerson: (e) => set({ askPerson: e.target.value }), askHint: S.askKind === 1 ? '희망 일시, 희망 주제, 예상 인원 등을 적어 주세요.' : '상담받고 싶은 내용을 편하게 적어 주세요.', askKinds: ['1:1 상담', '기관 강의'].map((l, i) => ({ label: l, ...chip((S.askKind || 0) === i), pick: () => set({ askKind: i }) })), sendQuestion: () => { if (!(S.askContact || '').trim() || !S.question.trim()) return set({ askNote: '연락처와 문의 내용을 입력해 주세요.' }); set({ asked: true, askNote: '' }); }, askAgain: () => set({ asked: false, question: '' }),
+programs: ps.map((x, i) => ({ label: x[0], ...chip(S.prog === i), pick: () => set({ prog: i }) })),
+program: [{ k: '강의 개요', v: g[1] }, { k: '강의 내용', v: g[2] }, { k: '효과', v: g[3] }, { k: '지금까지의 강의', v: '[진행한 기관, 날짜, 사진]' }]
+};
+}
+}
+
+DCStart(Component, {"brandName": "나.비", "compact": false});
+</script>
+</body>
+</html>
