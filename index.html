@@ -91,11 +91,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 </section>
 
-<section id="room" style="position: relative; min-height: max(640px, min(54vw, 940px)); display: flex; align-items: center; overflow: hidden; background: #16222f; color: #ffffff">
-<img src="img/b955db4c0310.jpg" alt="어두운 면 가운데 빛나는 세로 사각형" style="position: absolute; left: 0; top: 0; width: 100%; height: {{ roomImgH }}; object-fit: cover; object-position: 72% 60%">
+<section id="room" style="position: relative; min-height: {{ roomMinH }}; display: flex; align-items: center; overflow: hidden; background: #1f3048; color: #ffffff">
+<img src="img/b955db4c0310.jpg" alt="어두운 면 가운데 빛나는 세로 사각형" style="position: absolute; right: {{ roomImgR }}; top: 0; width: {{ roomImgW }}; height: {{ roomImgH }}; object-fit: cover; object-position: 72% 60%; -webkit-mask-image: {{ roomFade }}; mask-image: {{ roomFade }}">
 <div style="position: relative; box-sizing: border-box; width: 100%; max-width: 1220px; margin: 0 auto; padding: {{ roomPad }} 20px 48px"><div style="max-width: 430px; display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 600; font-size: {{ h2Size }}; line-height: 1.4; letter-spacing: -0.02em">당신의 비밀정원,<br>퀘렌시아(Querencia)</h2>
-<p style="margin: 0">비밀번호로 잠긴 나만의 명상 공간입니다. 좋아하는 풍경 속에서 잠시 머물고, 오늘의 마음을 적어 보세요.</p>
+<p style="margin: 0">나 혼자만의 명상을 위한 퀘렌시아입니다. 그 안에서 잠시 머물며 오늘의 마음을 적어 보세요.</p>
 <a href="{{ roomHref }}" style="align-self: flex-start; display: flex; align-items: center; min-height: 54px; padding: 0 28px; background: #ecd092; color: #1d2730; font-size: 18px; font-weight: 700; text-decoration: none">나의 퀘렌시아로 들어가기</a>
 </div></div>
 </section>
@@ -280,7 +280,7 @@ brand: this.props.brandName ?? '나.비', roomHref: to('Room4'),
 narrow: n, padY: n ? '56px' : '84px', catMin: n ? '140px' : '140px', catGap: n ? '10px' : '16px', catFont: n ? '16px' : '18px', figDir: n ? 'row' : 'column', figImg: n ? '112px' : '190px', figPull: n ? '-10px' : '-22px', figGap: n ? '28px 36px' : '40px 36px', showNav: !n || S.menu, navBasis: n ? '100%' : 'auto', navItem: n ? 'calc(50% - 13px)' : 'auto', menuOpen: S.menu, menuLabel: S.menu ? '닫기' : '메뉴',
 toggleMenu: () => set({ menu: !S.menu }), closeMenu: () => set({ menu: false }),
 nav: [['learn', '명상 고르기', to('Pick4')], ['why', '명상과 과학', to('Why4')], ['room', '나의 퀘렌시아', to('Room4')], ['now', '마음 나누기', to('Now4')], ['about', '교수 소개', to('About4')]].map((x) => ({ href: x[2], label: x[1], cur: PAGE === x[0] ? 'page' : 'false', go: () => { if (x[0] === 'learn' && PAGE !== 'home') aim(); if (x[0] === 'learn' && PAGE === 'home') return goFlow(2); set({ menu: false }); }, line: PAGE === x[0] ? 'underline' : 'none' })),
-h1Size: n ? (PAGE === 'home' ? '32px' : '34px') : PAGE === 'home' ? '52px' : '46px', bloomRight: n ? '5%' : '13%', bloomW: n ? '122px' : '170px', roomPad: n ? '400px' : '40px', roomImgH: n ? '380px' : '100%', panelPad: n ? '24px 20px' : '36px 40px',
+h1Size: n ? (PAGE === 'home' ? '32px' : '34px') : PAGE === 'home' ? '52px' : '46px', bloomRight: n ? '5%' : '13%', bloomW: n ? '122px' : '170px', roomPad: n ? '250px' : '40px', roomMinH: n ? '0px' : '400px', roomImgR: n ? '0' : 'max(0px, calc(50% - 640px))', roomImgW: n ? '100%' : '760px', roomFade: n ? 'linear-gradient(180deg, #000 70%, transparent 100%)' : 'radial-gradient(ellipse 36% 90% at 63% 62%, #000 45%, transparent 100%)', roomImgH: n ? '230px' : '100%', panelPad: n ? '24px 20px' : '36px 40px',
 choosing: S.need < 0, picked: S.need >= 0, unpick: () => set({ need: -1, sel: -1, story: -1, own: '', needText: '', urgent: false, needNote: '' }), needNote: S.needNote || '', nabiLabel: S.need < 0 ? '나비' : '나비에게 다시 말하기', storyNabi: n ? '118px' : '150px', sayFont: n ? '24px' : '32px', urgent: S.urgent, askHref: to('About4') + '#ask',
 floatGap: n ? '14px 12px' : '20px 30px', floatH: n ? '56px' : '68px', floatPad: n ? '20px' : '32px', floatFont: n ? '18px' : '21px',
 needs: needs.slice(0, 6).map((x, i) => { const on = S.sel === i; return { label: x[0], on, bg: on ? ink : '#ffffff', fg: on ? '#ffffff' : ink, drop: (n ? [0, 10, 2, 12, 4, 8] : [6, 34, 0, 26, 12, 30])[i] + 'px', dur: [6.5, 7.8, 7.1, 8.4, 6.9, 7.5][i] + 's', lag: -[0, 2.6, 4.9, 1.4, 3.7, 0.8][i] + 's', pick: () => set({ need: i, sel: i, own: '', needText: '', urgent: false, say: Math.floor(Math.random() * 2), story: -1, more: false, needNote: '' }) }; }),
