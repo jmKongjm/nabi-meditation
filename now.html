@@ -225,7 +225,7 @@ const parts = [['신경망', '천천히 길게 내쉬는 호흡은 몸을 쉬게
 const ps = [['기업체', '일하는 사람의 스트레스를 다루는 사내 명상 교육입니다.', '호흡 명상, 자리에서 하는 짧은 명상, 감정 다루기', '긴장을 알아차리고 스스로 쉬는 법을 익힙니다.'], ['특강', '한 번의 만남으로 명상을 경험하는 공개 강의입니다.', '명상 이야기, 함께 해 보는 명상, 질문과 답', '명상이 처음인 사람도 혼자 시작할 수 있습니다.'], ['공공기관', '시민과 직원이 함께하는 마음 건강 프로그램입니다.', '스트레스 이해, 마음챙김명상, 자애명상', '일상에서 이어 갈 수 있는 습관을 만듭니다.']];
 const c = cats[S.cat], g = ps[S.prog];
 return {
-root: this.root, sun: this.sun, breath: S.breath ? '내쉬고' : '들이쉬고', h2Size: n ? '28px' : '34px', heroH: n ? '960px' : '830px', heroPad: n ? '24px' : '72px', sunRight: n ? 'calc(50% - 130px)' : '9%', sunTop: n ? '550px' : '190px', sunW: n ? '260px' : '440px', groundH: n ? '230px' : '190px', breathTop: n ? '450px' : '250px', hero: this.hero, fly: this.fly, bloom: this.bloom, detail: this.detail,
+root: this.root, sun: this.sun, breath: S.breath ? '내쉬고' : '들이쉬고', h2Size: n ? '28px' : '34px', heroH: n ? '1080px' : '900px', heroPad: n ? '24px' : '72px', sunRight: n ? 'calc(50% - 170px)' : '5%', sunTop: n ? '640px' : '170px', sunW: n ? '310px' : '540px', groundH: n ? '230px' : '190px', breathTop: n ? '450px' : '250px', hero: this.hero, fly: this.fly, bloom: this.bloom, detail: this.detail,
 brand: this.props.brandName ?? '나.비', roomHref: to('Room4'),
 narrow: n, padY: n ? '56px' : '84px', catMin: n ? '140px' : '140px', catGap: n ? '10px' : '16px', catFont: n ? '16px' : '18px', figDir: n ? 'row' : 'column', figImg: n ? '112px' : '190px', figPull: n ? '-10px' : '-22px', figGap: n ? '28px 36px' : '40px 36px', showNav: !n || S.menu, navBasis: n ? '100%' : 'auto', navItem: n ? 'calc(50% - 13px)' : 'auto', menuOpen: S.menu, menuLabel: S.menu ? '닫기' : '메뉴',
 toggleMenu: () => set({ menu: !S.menu }), closeMenu: () => set({ menu: false }),
