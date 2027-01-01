@@ -264,5 +264,37 @@ photo: (e) => { const f = e.target.files && e.target.files[0]; if (f) set({ own:
 
 DCStart(Component, {"compact": false, "homeLink": "index.html"});
 </script>
+<script>
+(function () {
+  var pc = function () { return window.innerWidth >= 900 && !matchMedia('(pointer: coarse)').matches; };
+  var inRoom = /room\.html$/.test(location.pathname), pop = window.name === 'nabiRoom';
+  if (!inRoom) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href$="room.html"]');
+      if (!a || !pc() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var w = Math.min(1180, screen.availWidth - 80), h = Math.min(760, screen.availHeight - 100);
+      var win = window.open(a.href, 'nabiRoom', 'popup=yes,width=' + w + ',height=' + h + ',left=' + Math.round((screen.availWidth - w) / 2) + ',top=' + Math.round((screen.availHeight - h) / 2));
+      if (win) { e.preventDefault(); win.focus(); }
+    }, true);
+    return;
+  }
+  if (!pop) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[role="dialog"] a[href$="index.html"]');
+    if (a) { e.preventDefault(); window.close(); }
+  }, true);
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.style.cssText = 'position: fixed; z-index: 90; left: 16px; bottom: 16px; min-height: 44px; padding: 0 16px; border: 1.5px solid #1d2730; background: rgba(243, 243, 240, .92); color: #1d2730; font: 500 16px/1 "Noto Sans KR", sans-serif; cursor: pointer';
+  var label = function () { b.textContent = document.fullscreenElement ? '작은 창으로 보기' : '전체 화면으로 보기'; };
+  b.addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+  });
+  document.addEventListener('fullscreenchange', label);
+  label();
+  document.body.appendChild(b);
+})();
+</script>
 </body>
 </html>
