@@ -123,7 +123,8 @@ const day = 86400000, now = Date.now();
 let list = [{ id: 1, at: now - 9 * day, body: '창밖에 눈이 왔다. 차를 끓이고 십 분 동안 가만히 앉아 있었다.\n마음이 조금 넓어진 것 같다.' }, { id: 2, at: now - 5 * day, to: '열 살의 나', body: '그때 많이 무서웠지. 잘 견뎌 줘서 고마워.' }, { id: 3, at: now - 2 * day, body: '회의에서 말이 꼬였다. 집에 오는 길에 세 정거장을 걸었다. 걷다 보니 별일 아니었다.' }], scene = 0, fresh = 0;
 try { const k = JSON.parse(localStorage.getItem('q3room') || 'null'), f = JSON.parse(localStorage.getItem('q3feel') || 'null'); if (k) { list = k.list; scene = k.scene; }
 if (f && f.list && f.list.length) { f.list.slice().reverse().forEach((x, i) => { fresh = (f.at || now) + i; list = [...list, { id: fresh, at: f.at || now, med: true, body: x.body }]; }); localStorage.removeItem('q3feel'); localStorage.setItem('q3room', JSON.stringify({ list, scene })); } } catch (e) {}
-this.state = { step: 'set', narrow: !!props.compact, list, scene, last: fresh, way: 0, back: 0, pane: '', open: false, read: 0, sure: false, saved: '', pin: '', code: '', note: '', own: null, sheet: 0, ink: 'i', sel: 0, next: 6, name: '', kind: 0, text: '', to: '', track: -1,
+let pin0 = ''; try { pin0 = localStorage.getItem('q4pin') || ''; } catch (e) {}
+this.state = { step: pin0 ? 'check' : 'set', narrow: !!props.compact, list, scene, last: fresh, way: 0, back: 0, pane: '', open: false, read: 0, sure: false, saved: '', pin: pin0, code: '', note: '', own: null, sheet: 0, ink: 'i', sel: 0, next: 6, name: '', kind: 0, text: '', to: '', track: -1,
 art: [{ id: 1, s: 'disc', c: 'o', x: 64, y: 38, w: 30, r: 0 }, { id: 2, s: 'tri', c: 'g', x: 36, y: 56, w: 46, r: 0 }, { id: 3, s: 'half', c: 'i', x: 66, y: 63, w: 50, r: 0 }, { id: 4, s: 'line', c: 'i', x: 50, y: 76.500, w: 84, r: 0 }, { id: 5, s: 'sq', c: 'r', x: 22, y: 71, w: 9, r: 0 }] };
 }
 componentDidMount() {
@@ -149,7 +150,7 @@ drop() { this.d = null; window.removeEventListener('pointermove', this.move); wi
 enter() {
 const S = this.state;
 if (!/^\d{4}$/.test(S.code)) return this.setState({ note: '숫자 네 자리를 입력해 주세요.' });
-if (S.step === 'set') return this.setState({ step: 'check', pin: S.code, code: '', note: '' });
+if (S.step === 'set') { try { localStorage.setItem('q4pin', S.code); } catch (e) {} return this.setState({ step: 'check', pin: S.code, code: '', note: '' }); }
 if (S.code !== S.pin) return this.setState({ code: '', note: '비밀번호가 일치하지 않아요. 다시 입력해 주세요.' });
 let seen = false; try { seen = !!localStorage.getItem('q4guide'); } catch (e) {} this.setState({ step: 'in', code: '', note: '', guide: seen ? 0 : 1 });
 }
