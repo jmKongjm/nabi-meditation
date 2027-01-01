@@ -28,17 +28,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <sc-if value="{{ outside }}" hint-placeholder-val="{{ true }}">
 <div style="position: relative; box-sizing: border-box; min-height: max(620px, 100vh); padding: 20px max(20px, 4%) 40px; display: flex; flex-direction: column; overflow: hidden; background: #16222f">
 <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: min(980px, 190vw); aspect-ratio: 1; transform: translate(-50%, -50%)"><div class="breath" style="width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, rgba(236, 208, 146, .5) 0%, rgba(236, 208, 146, .2) 38%, rgba(236, 208, 146, 0) 68%)"></div></div>
-<a href="{{ homeHref }}" style="position: relative; align-self: flex-start; display: flex; align-items: center; min-height: 48px; color: #ffffff; font-weight: 500; text-underline-offset: 5px">처음으로</a>
+<a href="{{ homeHref }}" style="position: relative; align-self: flex-start; display: flex; align-items: center; min-height: 48px; color: #ffffff; font-weight: 500; text-underline-offset: 5px">닫기</a>
 <div class="dr" style="position: relative; flex: 1; display: flex; justify-content: center">
-<div style="box-sizing: border-box; width: 100%; max-width: 420px; padding: 38px 32px 30px; background: rgba(251, 247, 238, .96); box-shadow: 0 0 80px rgba(236, 208, 146, .35); display: flex; flex-direction: column; gap: 16px; text-align: center">
+<div style="box-sizing: border-box; width: 100%; max-width: 860px; padding: 38px 36px 32px; background: rgba(251, 247, 238, .96); box-shadow: 0 0 80px rgba(236, 208, 146, .35); display: flex; flex-wrap: wrap; gap: 28px 44px"><div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
 <h1 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 600; font-size: 30px; line-height: 1.4; letter-spacing: -0.02em">나의 퀘렌시아</h1>
-<p style="margin: 0">{{ doorText }}</p>
+<p style="margin: 0">혼자 조용히 머무는 나만의 명상 공간입니다.</p><ul style="margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><sc-for list="{{ doorCan }}" as="c" hint-placeholder-count="4"><li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #a93f28; transform: translateY(-3px)"></span><span style="line-height: 1.6"><strong style="font-weight: 500">{{ c.t }}</strong><br><span style="font-size: 16px; color: #3d4a52">{{ c.d }}</span></span></li></sc-for></ul></div><div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px; justify-content: center"><p style="margin: 0">{{ doorText }}</p>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 500">비밀번호 네 자리
 <input id="code" type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="{{ code }}" onChange="{{ typeCode }}" onKeyDown="{{ codeKey }}" style="box-sizing: border-box; width: 100%; height: 64px; border: 1.5px solid #66727a; border-radius: 0; background: #ffffff; color: #1d2730; font-size: 32px; letter-spacing: 14px; text-align: center"></label>
 <button onClick="{{ enter }}" style="min-height: 54px; padding: 0 28px; border: 0; background: #1d2730; color: #ffffff; font-size: 18px; font-weight: 500">{{ doorButton }}</button>
 <p role="status" style="margin: 0; min-height: 28px; font-size: 16px; color: #a33a24">{{ doorNote }}</p>
 <p style="margin: 0; padding-top: 14px; border-top: 1.5px solid #c3cac9; font-size: 16px; color: #3d4a52">작성한 글은 이 기기에만 저장되며 다른 사람은 볼 수 없습니다. 기기를 바꾸거나 비밀번호를 잊으면 복구할 수 없으니, 일기장에서 미리 내려받아 두세요.</p>
-</div></div></div>
+</div></div></div></div>
 </sc-if>
 
 
@@ -246,8 +246,8 @@ inks: INKS.map((c) => ({ hex: c[2], label: c[1], on: S.ink === c[0], line: S.ink
 papers: SHEETS.map((c, i) => ({ hex: c[0], label: c[1], on: S.sheet === i, line: S.sheet === i ? ring : 'none', pick: () => set({ sheet: i }) })),
 tools: [['크게', () => this.patch(cur.id, { w: clamp(cur.w * 1.18, 5, 130) })], ['작게', () => this.patch(cur.id, { w: clamp(cur.w / 1.18, 5, 130) })], ['돌리기', () => this.patch(cur.id, { r: (cur.r + 15) % 360 })], ['지우기', () => set({ art: S.art.filter((p) => p.id !== cur.id), sel: 0 })]].map((t) => ({ label: t[0], go: () => { if (cur) t[1](); } })),
 wipe: () => set({ art: [], sel: 0, name: '' }), inside: S.step === 'in', outside: S.step !== 'in',
-doorText: S.step === 'set' ? '이곳은 나만의 공간으로 들어가는 문입니다. 이 문을 여는 숫자 네 자리를 정해 주세요.' : '어서 오세요. 문을 여는 숫자 네 자리를 눌러 주세요.',
-doorButton: S.step === 'set' ? '이 숫자로 정하기' : '들어가기', doorNote: S.note, code: S.code,
+doorText: S.step === 'set' ? '처음이시면 사용할 비밀번호 네 자리를 정해 주세요.' : '비밀번호 네 자리를 입력해 주세요.',
+doorButton: S.step === 'set' ? '비밀번호 정하기' : '들어가기', doorNote: S.note, code: S.code, doorCan: [['짧은 명상', '1분, 3분, 5분, 10분 가운데 골라 숨을 고릅니다.'], ['마음 적어 두기', '오늘의 마음을 적으면 일기장 달력에 날짜별로 쌓입니다.'], ['좋아요한 명상 다시 듣기', '마음에 들었던 명상을 모아 두고 이어서 듣습니다.'], ['나만의 배경', '바다, 숲 같은 풍경 가운데 머물고 싶은 곳을 고릅니다.']].map((x) => ({ t: x[0], d: x[1] })),
 typeCode: (e) => set({ code: e.target.value.replace(/\D/g, '').slice(0, 4), note: '' }), codeKey: (e) => { if (e.key === 'Enter') this.enter(); }, enter: () => this.enter(),
 hint: S.open ? [['자유롭게', '', '지금 마음을 편하게 적어 보세요'], ['몸의 감각', '지금 몸의 어느 곳이 가장 느껴지나요?', '예: 어깨가 뻐근해요. 배가 따뜻해요.'], ['지금 기분', '지금 기분을 한 낱말로 말한다면 무엇인가요?', '예: 홀가분해요. 조금 지쳤어요.'], ['고마운 일', '오늘 고마웠던 일 하나는 무엇인가요?', '예: 따뜻한 커피 한 잔'], ['나에게 한마디', '오늘의 나에게 해 주고 싶은 말은 무엇인가요?', '예: 오늘도 애썼어.']][S.kind || 0][2] : '오늘의 마음을 적어 보세요. 누르면 쉬운 질문이 나와요.',
 text: S.text, typeText: (e) => set({ text: e.target.value }), to: S.to, typeTo: (e) => set({ to: e.target.value }),
