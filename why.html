@@ -184,7 +184,7 @@ try { const k = JSON.parse(localStorage.getItem('q3feel') || '{}'); localStorage
 this.setState({ ses: 'kept', keptText: body }, () => { if (this.dialogEl) this.dialogEl.focus(); });
 }
 renderVals() {
-const PAGE = 'why', to = (x) => ({ Home4: 'index.html', Why4: 'why.html', Now4: 'now.html', About4: 'about.html', Room4: 'room.html' })[x];
+const PAGE = 'why', to = (x) => ({ Home4: 'index.html', Pick4: 'pick.html', Why4: 'why.html', Now4: 'now.html', About4: 'about.html', Room4: 'room.html' })[x];
 const aim = () => { try { localStorage.setItem('q3aim', String(Date.now())); } catch (e) {} };
 const S = this.state, set = (o) => this.setState(o), ink = '#1d2730', n = S.narrow;
 const chip = (on) => ({ on, bg: on ? ink : '#ffffff', fg: on ? '#ffffff' : ink });
@@ -228,7 +228,7 @@ root: this.root, sun: this.sun, breath: S.breath ? '내쉬고' : '들이쉬고',
 brand: this.props.brandName ?? '나.비', roomHref: to('Room4'),
 narrow: n, padY: n ? '56px' : '84px', catMin: n ? '140px' : '140px', catGap: n ? '10px' : '16px', catFont: n ? '16px' : '18px', figDir: n ? 'row' : 'column', figImg: n ? '112px' : '190px', figPull: n ? '-10px' : '-22px', figGap: n ? '28px 36px' : '40px 36px', showNav: !n || S.menu, navBasis: n ? '100%' : 'auto', navItem: n ? 'calc(50% - 13px)' : 'auto', menuOpen: S.menu, menuLabel: S.menu ? '닫기' : '메뉴',
 toggleMenu: () => set({ menu: !S.menu }), closeMenu: () => set({ menu: false }),
-nav: [['learn', '명상 고르기', PAGE === 'home' ? '#learn' : to('Home4')], ['why', '명상과 과학', to('Why4')], ['room', '나의 퀘렌시아', to('Room4')], ['now', '마음 나누기', to('Now4')], ['about', '교수 소개', to('About4')]].map((x) => ({ href: x[2], label: x[1], cur: PAGE === x[0] ? 'page' : 'false', go: () => { if (x[0] === 'learn' && PAGE !== 'home') aim(); if (x[0] === 'learn' && PAGE === 'home') return goFlow(2); set({ menu: false }); }, line: PAGE === x[0] ? 'underline' : 'none' })),
+nav: [['learn', '명상 고르기', to('Pick4')], ['why', '명상과 과학', to('Why4')], ['room', '나의 퀘렌시아', to('Room4')], ['now', '마음 나누기', to('Now4')], ['about', '교수 소개', to('About4')]].map((x) => ({ href: x[2], label: x[1], cur: PAGE === x[0] ? 'page' : 'false', go: () => { if (x[0] === 'learn' && PAGE !== 'home') aim(); if (x[0] === 'learn' && PAGE === 'home') return goFlow(2); set({ menu: false }); }, line: PAGE === x[0] ? 'underline' : 'none' })),
 h1Size: n ? (PAGE === 'home' ? '32px' : '34px') : PAGE === 'home' ? '52px' : '46px', bloomRight: n ? '5%' : '13%', bloomW: n ? '122px' : '170px', roomPad: n ? '400px' : '40px', roomImgH: n ? '380px' : '100%', panelPad: n ? '24px 20px' : '36px 40px',
 choosing: S.need < 0, picked: S.need >= 0, unpick: () => set({ need: -1, sel: -1, story: -1, own: '', needText: '', urgent: false, needNote: '' }), needNote: S.needNote || '', nabiLabel: S.need < 0 ? '나비' : '나비에게 다시 말하기', storyNabi: n ? '118px' : '150px', sayFont: n ? '24px' : '32px', urgent: S.urgent, askHref: to('About4') + '#ask',
 floatGap: n ? '14px 12px' : '20px 30px', floatH: n ? '56px' : '68px', floatPad: n ? '20px' : '32px', floatFont: n ? '18px' : '21px',
